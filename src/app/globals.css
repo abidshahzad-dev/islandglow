@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Island Glow · Minimal Spa palette */
+@theme {
+  --color-cream: #f6f3ee;
+  --color-stone: #ece6dc;
+  --color-stone-d: #ddd5c8;
+  --color-paper: #fbfaf7;
+  --color-sage: #56695a;
+  --color-sage-l: #a9b7a3;
+  --color-sage-wash: #e4e9e0;
+  --color-ink: #2a2927;
+  --color-muted: #66625b;
+  --color-line: #d9d2c6;
+}
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+  body {
+    @apply bg-cream font-sans text-[15.5px] leading-[1.75] font-light text-ink antialiased sm:text-base;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif leading-[1.08] font-light tracking-[-0.01em];
+  }
+  p {
+    overflow-wrap: break-word;
+  }
+}
+
+@layer components {
+  /* Photos sit in soft greyscale and bloom into colour on hover. */
+  .tone img {
+    filter: grayscale(0.85) contrast(0.96);
+    transition: filter 0.8s ease;
+  }
+  .tone:hover img,
+  .tone:focus-within img {
+    filter: none;
+  }
+  @media (hover: none) {
+    .tone img {
+      filter: grayscale(0.35) contrast(0.98);
+    }
+  }
+
+  /* FAQ accordion marker */
+  .faq summary {
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: "+";
+    flex: none;
+    font: 300 26px/1 var(--font-sans);
+    color: var(--color-sage);
+    transition: transform 0.3s;
+  }
+  .faq details[open] summary::after {
+    transform: rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -29,7 +29,7 @@ export function Header() {
           <Image src={img.logo} alt={business.name} width={600} height={164} priority className="h-[34px] w-auto sm:h-[42px]" />
         </a>
 
-        <nav aria-label="Main" className="hidden gap-[34px] lg:flex">
+        <nav aria-label="Main" className="hidden gap-6 lg:flex xl:gap-[34px]">
           {nav.map((item) => (
             <a
               key={item.href}
@@ -41,10 +41,17 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-5">
-          <span className="hidden sm:block">
+        <div className="flex items-center gap-4 sm:gap-6">
+          {/* Hidden on small laptops (lg) where the nav needs the room; the button and menu still give access. */}
+          <span className="hidden sm:block lg:hidden xl:block">
             <TextLink href={business.phoneHref}>Call Now</TextLink>
           </span>
+          <a
+            href="#contact"
+            className="inline-block border border-ink bg-ink px-4 py-3 text-[11px] leading-none font-medium tracking-[0.18em] whitespace-nowrap text-cream uppercase no-underline transition-colors duration-300 hover:bg-transparent hover:text-ink sm:px-6 sm:py-3.5"
+          >
+            Book Demo
+          </a>
           <button
             type="button"
             className="-mr-2 grid size-11 place-items-center lg:hidden"

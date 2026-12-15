@@ -6,7 +6,6 @@ const STOCK = "https://img1.wsimg.com/isteam/stock";
 
 export const img = {
   logo: `${IP}/IslandGLOW%20logo%20BK%20BKGD.png`,
-  hero: `${STOCK}/9a6d123129b63ce03f8c664d0e9f7f8d488094f507e7255735f1cce4a05946a6`,
   bedLights: `${STOCK}/WkYj81e`,
   versaSpa: `${IP}/VersaSpa_0139-scaled.jpeg`,
   versaBooth: `${IP}/blob-0052.png`,

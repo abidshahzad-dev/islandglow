@@ -42,10 +42,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4 sm:gap-6">
-          {/* Hidden on small laptops (lg) where the nav needs the room; the button and menu still give access. */}
-          <span className="hidden sm:block lg:hidden xl:block">
-            <TextLink href={business.phoneHref}>Call Now</TextLink>
-          </span>
           <a
             href="#contact"
             className="inline-block border border-ink bg-ink px-4 py-3 text-[11px] leading-none font-medium tracking-[0.18em] whitespace-nowrap text-cream uppercase no-underline transition-colors duration-300 hover:bg-transparent hover:text-ink sm:px-6 sm:py-3.5"

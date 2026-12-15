@@ -30,7 +30,7 @@ export function Hero() {
         <source media="(orientation: landscape)" srcSet={wideSrcSet} />
         <source media="(orientation: portrait)" srcSet={portraitSrcSet} />
         {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
-        <img {...imgProps} className="-z-20 object-cover landscape:object-[center_20%]" />
+        <img {...imgProps} className="-z-20 object-cover landscape:object-[0%_20%]" />
       </picture>
       {/* Warm shade so the light text reads over the photo: darker at the top (header) and bottom-left (headline). */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/35 via-transparent via-30% to-[#2a1a10]/70" />

@@ -21,16 +21,16 @@ export function Hero() {
   } = getImageProps({ ...common, src: heroPortrait });
 
   return (
-    // The section takes the shape of whichever photo is showing, so the whole photo is visible, never cropped.
+    // Phones/upright tablets: the hero takes the portrait photo's shape, so it shows whole. Desktops: exactly one screen tall (100vh), with the crop anchored near the top to keep her face in view.
     <section
       aria-label="Welcome"
-      className="relative isolate flex aspect-[1086/1448] items-end overflow-hidden bg-[#3a2a1f] landscape:aspect-[1122/752]"
+      className="relative isolate flex aspect-[1086/1448] items-end overflow-hidden bg-[#3a2a1f] landscape:aspect-auto landscape:h-svh landscape:min-h-[560px]"
     >
       <picture>
         <source media="(orientation: landscape)" srcSet={wideSrcSet} />
         <source media="(orientation: portrait)" srcSet={portraitSrcSet} />
         {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
-        <img {...imgProps} className="-z-20 object-cover" />
+        <img {...imgProps} className="-z-20 object-cover landscape:object-[center_20%]" />
       </picture>
       {/* Warm shade so the light text reads over the photo: darker at the top (header) and bottom-left (headline). */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/35 via-transparent via-30% to-[#2a1a10]/70" />

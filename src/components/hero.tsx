@@ -1,21 +1,34 @@
-import Image from "next/image";
-import heroImage from "@/assets/hero-sun.jpg";
+import { getImageProps } from "next/image";
+import heroWide from "@/assets/hero-sun.jpg";
+import heroPortrait from "@/assets/hero-sun-portrait.jpg";
 import { business } from "@/lib/content";
 
 // Full-screen photo with the headline and booking button laid over it; the
 // header sits transparently on top (see header.tsx).
+// Art direction: screens wider than tall (laptops, desktops, landscape tablets)
+// get the wide photo; tall screens (phones, portrait tablets) get the portrait one.
 export function Hero() {
+  const common = {
+    alt: "Woman with a golden glow basking in the sun beside palm-leaf shadows",
+    sizes: "100vw",
+    fill: true,
+    priority: true,
+  };
+  const {
+    props: { srcSet: wideSrcSet },
+  } = getImageProps({ ...common, src: heroWide });
+  const {
+    props: { srcSet: portraitSrcSet, ...imgProps },
+  } = getImageProps({ ...common, src: heroPortrait });
+
   return (
     <section aria-label="Welcome" className="relative isolate flex h-svh min-h-[600px] items-end overflow-hidden bg-[#3a2a1f] sm:min-h-[680px] lg:min-h-[640px]">
-      <Image
-        src={heroImage}
-        alt="Woman with a golden glow basking in the sun beside palm-leaf shadows"
-        fill
-        priority
-        placeholder="blur"
-        sizes="100vw"
-        className="-z-20 object-cover object-[40%_30%] lg:object-[35%_30%]"
-      />
+      <picture>
+        <source media="(orientation: landscape)" srcSet={wideSrcSet} />
+        <source media="(orientation: portrait)" srcSet={portraitSrcSet} />
+        {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
+        <img {...imgProps} className="-z-20 object-cover object-[30%_50%] landscape:object-[35%_30%]" />
+      </picture>
       {/* Warm shade so the light text reads over the photo: darker at the top (header) and bottom-left (headline). */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/35 via-transparent via-30% to-[#2a1a10]/70" />
       <div aria-hidden className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#2a1a10]/55 via-[#2a1a10]/10 via-50% to-transparent lg:block" />

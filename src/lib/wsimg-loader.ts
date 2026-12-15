@@ -1,5 +1,3 @@
-"use client";
-
 import type { ImageLoaderProps } from "next/image";
 
 // The site's photos are hosted on GoDaddy's image CDN (img1.wsimg.com), which

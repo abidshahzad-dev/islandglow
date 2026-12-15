@@ -18,7 +18,7 @@ export function InfoStrip() {
   ];
 
   return (
-    <section aria-label="Studio details" className="pt-[60px] sm:pt-[110px] lg:pt-[130px]">
+    <section aria-label="Studio details" className="pt-[60px] sm:pt-20 lg:pt-[100px]">
       <Container className="grid border-y border-line sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item, i) => (
           <div key={item.label} className={`min-w-0 border-line py-[22px] pr-7 sm:py-[30px] ${quadBorders[i]}`}>

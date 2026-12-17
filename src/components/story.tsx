@@ -37,7 +37,7 @@ export function Story() {
           <p className="mt-3 font-serif text-xl leading-[1.4] text-sage italic">
             Welcome to our story. Welcome to your glow, welcome to Island Glow!
           </p>
-          <p className="mt-9 font-serif text-[34px] leading-[1.2] font-light text-sage italic sm:text-[40px]">— Janice &amp; Nadine</p>
+          <p className="mt-9 font-serif text-[34px] leading-[1.2] font-light text-sage italic sm:text-[40px]">— Janice</p>
         </div>
       </Container>
     </Section>

@@ -76,47 +76,54 @@ export const beds = [
 
 export type PriceRow = { name: string; detail?: string; price?: string };
 
-export const priceColumns: { num: string; title: string; note: string; rows: PriceRow[] }[] = [
-  {
-    num: "I.",
-    title: "Session Bundles",
-    note: "10 Packs · they NEVER expire!",
-    rows: [
-      { name: "10 Pack - Level I", detail: "Bask in the warmth of our Lay Down - 20 min MAX [5packs/$55 and 20packs/$160]", price: "$100" },
-      { name: "10 Pack - Level II", detail: "Optional face tan in our Lay Down+ - 15 min MAX [5packs/$65 and 20packs/$200]", price: "$120" },
-      { name: "10 Pack - Level III", detail: "Vitamin D to-go in this speedy Stand Up - 12 min MAX [5packs/$80 and 20packs/$260]", price: "$140" },
-      { name: "10 Pack - Level IV", detail: "Serious sun beams in the Stand Up+ - 7 min MAX [5packs/$85 and 20packs/$280]", price: "$160" },
-    ],
-  },
-  {
-    num: "II.",
-    title: "30 Days of Sun",
-    note: "Unlimited tanning sessions in your bed of choice, expires 30 days from first use. Priced as approximately 5 sessions. If you think you can tan more than 5 times in a month - this is your best value!",
-    rows: [
-      { name: "Level I", detail: "Unlimited access to our 'Lay Down Bed' [20 min]", price: "$59" },
-      { name: "Level II", detail: "Unlimited access to our 'Lay Down Bed+' [15 min]", price: "$69" },
-      { name: "Level III", detail: "Unlimited access to our 'Stand Up Booth' [12 min]", price: "$79" },
-      { name: "Level IV", detail: "Unlimited access to our 'Stand Up Booth+' [7 min]", price: "$89" },
-    ],
-  },
-  {
-    num: "III.",
-    title: "The Blush Bed",
-    note: "UV Light with Red Light benefits, working in harmony to stimulate oxygen production, increase blood flow, boost your melanin and vitamin D - all while providing you with a gentler tanning experience!",
-    rows: [
-      { name: "Drop In", price: "$17" },
-      { name: "Unlimited", price: "$74/month" },
-      { name: "10 Pack", detail: "[5packs/$70 and 20packs/$220]", price: "$130" },
-    ],
-  },
+// ── Island Glow Premium price menu ──────────────────────────────────────────
+
+/** Session packs, in the order the price menu shows them. */
+export const packSizes = ["Single", "5-pack", "10-pack", "20-pack"] as const;
+
+export type PackTier = {
+  name: string;
+  detail: string;
+  /** One price per entry in packSizes. */
+  prices: [string, string, string, string];
+};
+
+/** 1. UV tanning */
+export const uvTiers: PackTier[] = [
+  { name: "Level I", detail: "Lay down · 20 min max", prices: ["$18.99", "$75.99", "$132.99", "$269.99"] },
+  { name: "Level II", detail: "Lay down with face tan · 15 min max", prices: ["$21.99", "$87.99", "$153.99", "$307.99"] },
+  { name: "Level III", detail: "Stand up · 12 min max", prices: ["$24.99", "$99.99", "$174.99", "$349.99"] },
+  { name: "Level IV", detail: "Sun Capsule · high speed stand up · 7 min max", prices: ["$27.99", "$109.99", "$194.99", "$389.99"] },
 ];
 
-export const sprayPrices: PriceRow[] = [
-  { name: "Single Treatment", detail: "One Verspa® Pro Sunless Treatment", price: "$45" },
-  { name: "2-Pack of Sprays", detail: "Buy 2 Spray Tans and save!", price: "$75" },
-  { name: "3-Pack", detail: "Buy more, save even more!", price: "$99" },
-  { name: "Add-ons", detail: 'Legs Only or Face Only $19 · "Double-Dark" Bronze Only Spray $19 · Pre/Post Spray Treatments $10' },
+/** 2. Monthly tanning packages */
+export const monthlyPrices: PriceRow[] = [
+  { name: "Level I 30-day", detail: "Lay down · 20 min max", price: "$79.99" },
+  { name: "Level II 30-day", detail: "Lay down with face tan · 15 min max", price: "$89.99" },
+  { name: "Level III 30-day", detail: "Stand up · 12 min max", price: "$98.99" },
+  { name: "Level IV 30-day", detail: "Sun Capsule · 7 min max", price: "$114.99" },
 ];
+
+/** 3. Blush Bed Red Light Therapy, lay down, 20 min max */
+export const blushPrices: PriceRow[] = [
+  { name: "Single session", price: "$24.99" },
+  { name: "5-pack", price: "$99.99" },
+  { name: "10-pack", price: "$174.99" },
+  { name: "20-pack", price: "$349.99" },
+];
+
+/** 4. Spray tanning / VersaSpa */
+export const sprayPrices: PriceRow[] = [
+  { name: "Single", detail: "One VersaSpa® Pro Sunless Treatment", price: "$51.99" },
+  { name: "2-pack", detail: "Buy 2 Spray Tans and save!", price: "$93.99" },
+  { name: "3-pack", detail: "Buy more, save even more!", price: "$131.99" },
+  { name: "Face or legs", price: "$26.99" },
+  { name: "Double-Dark / Double Dip upgrade", detail: "Any stand up booth", price: "$23.99" },
+  { name: "Pre/post treatment", price: "$15.99" },
+];
+
+/** Lowest single-session price, for the drop-in line. */
+export const dropInFrom = "$18.99";
 
 export const sprayBookingHref =
   "mailto:admin@islandglowtan.com?subject=I%20NEED%20A%20SPRAY%20TAN&body=Please%20include%20your%20full%20name%20and%20desired%20date%20%26%20time%20of%20your%20Sunless%20Session.%0A%0AWe%20will%20get%20back%20to%20you!%20Chat%20soon.";

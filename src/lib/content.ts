@@ -26,8 +26,8 @@ export const business = {
     { days: "Sunday", short: "Sun", time: "11:00 AM – 4:00 PM" },
   ],
   closed: "Closed Holidays",
-  facebook: "https://www.facebook.com/174297564333499",
-  instagram: "https://www.instagram.com/islandglowtan.leduc",
+  facebook: "https://www.facebook.com/IslandGlowTanningStudio",
+  instagram: "https://www.instagram.com/islandglowtanningstudio",
   directions: "https://maps.google.com/?q=5108+50th+Ave,+Leduc,+Alberta",
   mapEmbed:
     "https://maps.google.com/maps?q=5108%2050th%20Ave%2C%20Leduc%2C%20Alberta%20T9E6V4&z=15&output=embed",

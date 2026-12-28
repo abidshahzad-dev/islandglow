@@ -1,0 +1,10 @@
+# Settings for GoDaddy cPanel (Apache) hosting. Other hosts ignore this file.
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  # The page itself: always check for a newer version, so updates show at once.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

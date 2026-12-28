@@ -11,13 +11,13 @@ npm run build    # production build
 npm run lint
 ```
 
-## Deploy on Vercel
+## Deploy on GoDaddy (cPanel Web Hosting)
 
-1. Import this GitHub repository at https://vercel.com/new.
-2. Vercel detects Next.js automatically: keep the default build settings (`next build`, no environment variables needed).
-3. Deploy.
+`npm run build` writes the whole site as plain files to `out/`. No Node.js is needed on the host.
 
-The page is fully static (prerendered at build time).
+1. Zip the **contents** of `out/` (so `index.html` is at the top of the ZIP), including the hidden `.htaccess`.
+2. In cPanel → File Manager → `public_html`, upload the ZIP and extract it.
+3. Repeat after every change: pushing to GitHub does not update GoDaddy.
 
 ## Structure
 

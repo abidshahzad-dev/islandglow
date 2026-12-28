@@ -2,7 +2,8 @@ import Image from "next/image";
 import { business, faqs, img, sprayBookingHref, sprayPrices, tips } from "@/lib/content";
 import { EmailText } from "./hours";
 import { PriceList } from "./price-list";
-import { Container, H2, Label, Section, buttonClass } from "./ui";
+import { Reveal } from "./reveal";
+import { Card, CardRule, Container, H2, Label, Section, buttonClass } from "./ui";
 
 export function Sunless() {
   return (
@@ -39,16 +40,27 @@ export function Sunless() {
           <Label>Be prepared</Label>
           <H2>Spray Tan Tips</H2>
         </div>
-        <div className="grid gap-[30px] sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
-          {tips.map((t) => (
-            <article key={t.title} className="tone min-w-0 border-t border-line pt-6">
-              <span className="mb-5 block font-serif text-[26px] leading-none font-light text-sage italic">{t.num}</span>
-              <figure className="relative mb-6 aspect-[4/3] overflow-hidden bg-paper sm:aspect-square">
-                <Image src={t.image} alt={t.alt} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" className="object-cover" />
-              </figure>
-              <h3 className="mb-2.5 text-2xl font-normal">{t.title}</h3>
-              <p className="text-[14.5px] text-muted">{t.text}</p>
-            </article>
+        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {tips.map((t, i) => (
+            <Reveal key={t.title} delay={i * 120} className="tone group min-w-0">
+              <Card>
+                <figure className="relative aspect-[4/3] overflow-hidden bg-paper sm:aspect-square">
+                  <Image
+                    src={t.image}
+                    alt={t.alt}
+                    fill
+                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
+                    className="scale-[1.01] object-cover group-hover:scale-[1.07]"
+                  />
+                </figure>
+                <CardRule />
+                <div className="p-6">
+                  <span className="mb-3 block font-serif text-[26px] leading-none font-light text-sage italic">{t.num}</span>
+                  <h3 className="mb-2.5 text-2xl font-normal">{t.title}</h3>
+                  <p className="text-[14.5px] text-muted">{t.text}</p>
+                </div>
+              </Card>
+            </Reveal>
           ))}
         </div>
 

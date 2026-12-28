@@ -28,6 +28,22 @@ export function Lede({ children, className }: { children: ReactNode; className?:
   return <p className={cn("mt-[22px] max-w-[520px] text-muted", className)}>{children}</p>;
 }
 
+/** Bordered photo card that lifts on hover. Its wrapper needs the "group" class. */
+export function Card({ children }: { children: ReactNode }) {
+  return (
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border-2 border-gold/60 bg-paper shadow-[0_10px_30px_rgb(90_60_30/0.12)] transition-[translate,border-color,box-shadow] duration-500 ease-out group-hover:-translate-y-2 group-hover:border-gold group-hover:shadow-[0_24px_50px_rgb(90_60_30/0.24)]">
+      {children}
+    </article>
+  );
+}
+
+/** Gold line that draws across under a card's photo on hover. */
+export function CardRule() {
+  return (
+    <span aria-hidden className="block h-[3px] origin-left scale-x-0 bg-gold transition-transform duration-700 ease-out group-hover:scale-x-100" />
+  );
+}
+
 /** Small uppercase text link with a sliding arrow. */
 export function TextLink({ className, children, ...props }: ComponentProps<"a">) {
   return (

@@ -127,6 +127,25 @@ export const sprayPrices: PriceRow[] = [
   { name: "Pre/post treatment", price: "$15.99" },
 ];
 
+/** A UV level's session packs plus its 30-day package. */
+function uvBooking(level: number): PriceRow[] {
+  return [
+    ...packSizes.map((name, i) => ({ name, price: uvTiers[level].prices[i] })),
+    { name: "30 Days of Glow", price: monthlyPrices[level].price },
+  ];
+}
+
+/** Services in the booking form's dropdown. Prices come from the menu above. */
+export const bookingServices: { name: string; note: string; prices: PriceRow[] }[] = [
+  { name: "Lay Down", note: "Level I · 20 min max", prices: uvBooking(0) },
+  { name: "Lay Down with face", note: "Level II · 15 min max", prices: uvBooking(1) },
+  { name: "Stand up - 12 mins", note: "Level III · 12 min max", prices: uvBooking(2) },
+  { name: "Stand up - 7 mins", note: "Level IV · Sun Capsule · 7 min max", prices: uvBooking(3) },
+  { name: "Blush Bed", note: "Red Light Therapy · 20 min max", prices: blushPrices },
+  { name: "Spray Tanning", note: "VersaSpa® Pro", prices: sprayPrices },
+  { name: "Not sure - Consultation", note: "Not sure what suits you? Send your request and we will help you choose.", prices: [] },
+];
+
 /** Lowest regular single-session price, for the drop-in line. */
 export const dropInFrom = "$18.99";
 

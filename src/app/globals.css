@@ -9,6 +9,7 @@
   --color-sage: #56695a;
   --color-sage-l: #a9b7a3;
   --color-sage-wash: #e4e9e0;
+  --color-gold: #c4935a;
   --color-ink: #2a2927;
   --color-muted: #48443e;
   --color-line: rgb(42 41 39 / 0.18);
@@ -59,7 +60,9 @@
   /* Photos sit in soft greyscale and bloom into colour on hover. */
   .tone img {
     filter: grayscale(0.85) contrast(0.96);
-    transition: filter 0.8s ease;
+    transition:
+      filter 0.8s ease,
+      scale 0.8s ease;
   }
   .tone:hover img,
   .tone:focus-within img {
@@ -68,6 +71,20 @@
   @media (hover: none) {
     .tone img {
       filter: grayscale(0.35) contrast(0.98);
+    }
+  }
+
+  /* Cards that fade up as they scroll into view; see components/reveal.tsx. */
+  [data-reveal="waiting"] {
+    opacity: 0;
+  }
+  [data-reveal="shown"] {
+    animation: reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(48px) scale(0.97);
     }
   }
 

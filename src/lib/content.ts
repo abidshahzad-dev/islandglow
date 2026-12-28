@@ -58,6 +58,8 @@ export const services = [
     title: "Skincare Products",
     image: img.productsWoman,
     alt: "Salon tanning lotions and skincare products",
+    // The photo file has empty strips at both sides: zoom in, from the bottom, to hide them.
+    zoom: "origin-bottom scale-[1.68] group-hover:scale-[1.76]",
     text: "We stock salon quality New Sunshine® tanning products and MORE! You'll find a great selection of lotions in store, to maximize your UV sessions and enhance your skincare routine.",
   },
   {

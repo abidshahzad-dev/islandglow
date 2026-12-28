@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { img } from "@/lib/content";
-import { Container, H2, Label, Section } from "./ui";
+import { Reveal } from "./reveal";
+import { Container, H2, Label, Section, cn, frameClass } from "./ui";
 
 // Story written by the new owners, Janice & Nadine.
 const paragraphs = [
@@ -19,16 +20,18 @@ export function Story() {
     <Section id="story">
       <Container className="grid items-start gap-10 lg:grid-cols-[5fr_6fr] lg:gap-[110px]">
         {/* On desktop the photo stays in view while the longer story scrolls past. */}
-        <div className="tone relative aspect-[4/5] w-full max-w-[480px] min-w-0 overflow-hidden bg-stone lg:sticky lg:top-28 lg:max-w-none">
-          {/* A wide photo in a tall frame: it is drawn nearly 3x wider than the frame (hence sizes) and lined up on the woman at its right. */}
-          <Image
-            src={img.beachHat}
-            alt="Woman relaxing on a tropical beach"
-            fill
-            sizes="(min-width: 1024px) 115vw, 1330px"
-            className="object-cover object-right"
-          />
-        </div>
+        <Reveal className="tone w-full max-w-[480px] min-w-0 lg:sticky lg:top-28 lg:max-w-none">
+          <div className={cn("relative aspect-[4/5] overflow-hidden bg-stone", frameClass)}>
+            {/* A wide photo in a tall frame: it is drawn nearly 3x wider than the frame (hence sizes) and lined up on the woman at its right. */}
+            <Image
+              src={img.beachHat}
+              alt="Woman relaxing on a tropical beach"
+              fill
+              sizes="(min-width: 1024px) 115vw, 1330px"
+              className="object-cover object-right"
+            />
+          </div>
+        </Reveal>
         <div className="min-w-0">
           <Label>About us</Label>
           <H2>Our Story</H2>

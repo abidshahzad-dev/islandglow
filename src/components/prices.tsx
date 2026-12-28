@@ -1,4 +1,5 @@
 import { blushPrices, dropInFrom, monthlyPrices, packSizes, sprayPrices, uvTiers } from "@/lib/content";
+import { Panel } from "./panel";
 import { PriceList } from "./price-list";
 import { Container, H2, Label, Lede, Section, TextLink } from "./ui";
 
@@ -8,9 +9,9 @@ const priceText = "font-serif text-[21px] leading-[1.2] font-normal whitespace-n
 function UvMatrix() {
   return (
     <>
-      <table className="hidden w-full border-collapse md:table">
+      <table className="hidden w-full border-collapse md:table [&_td:last-child]:pr-8 [&_th:first-child]:pl-8 [&_th:last-child]:pr-8">
         <thead>
-          <tr className="border-b border-line text-[11px] leading-[1.4] font-medium tracking-[0.22em] text-sage uppercase">
+          <tr className="border-y border-line text-[11px] leading-[1.4] font-medium tracking-[0.22em] text-sage uppercase">
             <th scope="col" className="py-4 pr-6 text-left font-medium">Level</th>
             {packSizes.map((p) => (
               <th key={p} scope="col" className="py-4 pl-4 text-right font-medium">
@@ -21,7 +22,7 @@ function UvMatrix() {
         </thead>
         <tbody>
           {uvTiers.map((t) => (
-            <tr key={t.name} className="border-b border-line">
+            <tr key={t.name} className="border-b border-line transition-colors duration-300 last:border-0 hover:bg-gold/10">
               <th scope="row" className="py-5 pr-6 text-left font-normal">
                 <span className="block font-serif text-2xl leading-tight font-normal">{t.name}</span>
                 <small className="mt-0.5 block text-[13px] text-muted">{t.detail}</small>
@@ -36,9 +37,9 @@ function UvMatrix() {
         </tbody>
       </table>
 
-      <ul className="md:hidden">
+      <ul className="px-6 md:hidden">
         {uvTiers.map((t) => (
-          <li key={t.name} className="border-b border-line py-6">
+          <li key={t.name} className="border-t border-line py-6">
             <span className="block font-serif text-2xl leading-tight font-normal">{t.name}</span>
             <small className="mt-0.5 block text-[13px] text-muted">{t.detail}</small>
             <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3">
@@ -56,14 +57,14 @@ function UvMatrix() {
   );
 }
 
-function Column({ num, title, note, children }: { num: string; title: string; note: string; children: React.ReactNode }) {
+function Column({ num, title, note, delay, children }: { num: string; title: string; note: string; delay?: number; children: React.ReactNode }) {
   return (
-    <div className="min-w-0 py-10 lg:px-10 lg:pt-11 lg:pb-2.5 lg:first:pl-0 lg:last:pr-0">
+    <Panel delay={delay} inner="p-6 sm:p-8 lg:p-6 xl:p-8">
       <Label>{num}</Label>
       <h3 className="text-[26px] font-normal">{title}</h3>
       <p className="mt-3 mb-6 text-sm text-muted">{note}</p>
       {children}
-    </div>
+    </Panel>
   );
 }
 
@@ -80,14 +81,16 @@ export function Prices() {
           </Lede>
         </div>
 
-        <div className="border-t border-ink pt-10 lg:pt-11">
-          <Label>I.</Label>
-          <h3 className="text-[26px] font-normal">UV Tanning</h3>
-          <p className="mt-3 mb-4 text-sm text-muted">Single sessions and session packs for every level.</p>
+        <Panel lift={false} inner="overflow-hidden">
+          <div className="p-6 md:p-8">
+            <Label>I.</Label>
+            <h3 className="text-[26px] font-normal">UV Tanning</h3>
+            <p className="mt-3 text-sm text-muted">Single sessions and session packs for every level.</p>
+          </div>
           <UvMatrix />
-        </div>
+        </Panel>
 
-        <div className="mt-14 grid divide-y divide-line border-t border-ink lg:mt-20 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+        <div className="mt-7 grid gap-7 lg:mt-8 lg:grid-cols-3 lg:gap-6">
           <Column
             num="II."
             title="30 Days of Glow"
@@ -98,12 +101,13 @@ export function Prices() {
           </Column>
           <Column
             num="III."
+            delay={120}
             title="Blush Bed Red Light Therapy"
             note="Lay down · 20 min max. UV Light with Red Light benefits, working in harmony to stimulate oxygen production, increase blood flow, boost your melanin and vitamin D - all while providing you with a gentler tanning experience!"
           >
             <PriceList rows={blushPrices} />
           </Column>
-          <Column num="IV." title="Spray Tanning / VersaSpa®" note="Heated, sunless spray tanning in our private VersaSpa® Pro booth.">
+          <Column num="IV." delay={240} title="Spray Tanning / VersaSpa®" note="Heated, sunless spray tanning in our private VersaSpa® Pro booth.">
             <PriceList rows={sprayPrices} />
             <TextLink href="#sunless" className="mt-6">
               About VersaSpa® Pro

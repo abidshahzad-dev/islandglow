@@ -28,12 +28,16 @@ export function Lede({ children, className }: { children: ReactNode; className?:
   return <p className={cn("mt-[22px] max-w-[520px] text-muted", className)}>{children}</p>;
 }
 
+/** The site's card look: gold border, rounded corners, soft shadow. */
+export const frameClass = "rounded-2xl border-2 border-gold/60 shadow-[0_10px_30px_rgb(90_60_30/0.12)]";
+/** Lifts a card when its wrapper (class "group") is hovered. */
+export const liftClass =
+  "transition-[translate,border-color,box-shadow] duration-500 ease-out group-hover:-translate-y-2 group-hover:border-gold group-hover:shadow-[0_24px_50px_rgb(90_60_30/0.24)]";
+
 /** Bordered photo card that lifts on hover. Its wrapper needs the "group" class. */
 export function Card({ children }: { children: ReactNode }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border-2 border-gold/60 bg-paper shadow-[0_10px_30px_rgb(90_60_30/0.12)] transition-[translate,border-color,box-shadow] duration-500 ease-out group-hover:-translate-y-2 group-hover:border-gold group-hover:shadow-[0_24px_50px_rgb(90_60_30/0.24)]">
-      {children}
-    </article>
+    <article className={cn("flex h-full flex-col overflow-hidden bg-paper", frameClass, liftClass)}>{children}</article>
   );
 }
 

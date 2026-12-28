@@ -1,14 +1,7 @@
 import { business } from "@/lib/content";
 import { EmailText, Hours } from "./hours";
+import { Panel } from "./panel";
 import { Container, Label } from "./ui";
-
-// Divider lines for a 1 → 2 → 4 column grid of four cells.
-export const quadBorders = [
-  "",
-  "border-t sm:border-t-0 sm:border-l sm:pl-7",
-  "border-t lg:border-t-0 lg:border-l lg:pl-7",
-  "border-t sm:border-l sm:pl-7 lg:border-t-0",
-];
 
 export function InfoStrip() {
   const items = [
@@ -20,9 +13,9 @@ export function InfoStrip() {
 
   return (
     <section aria-label="Studio details" className="pt-[60px] sm:pt-20 lg:pt-[100px]">
-      <Container className="grid border-y border-line sm:grid-cols-2 lg:grid-cols-[1fr_1.35fr_0.8fr_1.1fr]">
+      <Container className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1.5fr_0.8fr_1.15fr]">
         {items.map((item, i) => (
-          <div key={item.label} className={`min-w-0 border-line py-[22px] pr-7 sm:py-[30px] ${quadBorders[i]}`}>
+          <Panel key={item.label} delay={i * 100} inner="p-5 sm:py-7">
             <Label className="mb-2.5">{item.label}</Label>
             <div className="text-[14.5px] [overflow-wrap:anywhere]">
               {item.href ? (
@@ -33,7 +26,7 @@ export function InfoStrip() {
                 item.value
               )}
             </div>
-          </div>
+          </Panel>
         ))}
       </Container>
     </section>

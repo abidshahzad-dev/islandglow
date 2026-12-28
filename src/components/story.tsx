@@ -25,19 +25,15 @@ export function Story() {
         <div className="min-w-0">
           <Label>About us</Label>
           <H2>Our Story</H2>
-          <p className="mt-[26px] font-serif text-xl leading-[1.45] font-normal text-ink sm:text-2xl">{paragraphs[0]}</p>
-          {paragraphs.slice(1).map((p) => (
-            <p key={p} className="mt-[18px] text-muted">
+          {/* All story text uses the page's normal paragraph font, size and colour. */}
+          {paragraphs.map((p) => (
+            <p key={p} className="mt-[22px] text-muted">
               {p}
             </p>
           ))}
-          <p className="mt-10 font-serif text-[28px] leading-[1.25] font-normal text-ink sm:text-[32px]">
-            Your Glow, Your Confidence, Your Moment
-          </p>
-          <p className="mt-3 font-serif text-xl leading-[1.4] text-sage italic">
-            Welcome to our story. Welcome to your glow, welcome to Island Glow!
-          </p>
-          <p className="mt-9 font-serif text-[34px] leading-[1.2] font-light text-sage italic sm:text-[40px]">— Janice</p>
+          <p className="mt-[22px] font-medium text-muted">Your Glow, Your Confidence, Your Moment</p>
+          <p className="mt-[22px] text-muted">Welcome to our story. Welcome to your glow, welcome to Island Glow!</p>
+          <p className="mt-[22px] font-medium text-muted">— Janice</p>
         </div>
       </Container>
     </Section>

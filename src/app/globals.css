@@ -36,15 +36,24 @@
   body::before {
     content: "";
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
     z-index: -1;
     width: 100%;
-    height: 100lvh;
+    height: 100vh;
     /* A cream tint over the photo keeps small text readable where it crosses leaves and flowers. */
     background:
-      linear-gradient(rgb(246 243 238 / 0.45), rgb(246 243 238 / 0.45)),
+      linear-gradient(rgb(246 243 238 / var(--beach-tint, 0.45)) 0 100%),
       url("../assets/beach-background.jpg") center / cover no-repeat;
     pointer-events: none;
+  }
+  /* Upright screens only fit a slice of the wide photo: show the palm, sun and flower at its
+     left, not the soft, empty middle. Text covers more of it there, so the tint is stronger. */
+  @media (orientation: portrait) {
+    body::before {
+      --beach-tint: 0.6;
+      background-position: left center;
+    }
   }
   h1,
   h2,

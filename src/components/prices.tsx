@@ -76,7 +76,7 @@ export function Prices() {
           <Label>Island Glow Premium</Label>
           <H2>Price Menu</H2>
           <Lede className="mx-auto max-w-[640px]">
-            You can use your sessions whenever you like OR share with a friend, they NEVER expire! If you tan only for special
+            You can use your sessions whenever you like OR share with a friend, they are valid for 12 months! If you tan only for special
             events, trips, or you are tanning less than once per week - sessions may work best for you.
           </Lede>
         </div>
@@ -97,7 +97,7 @@ export function Prices() {
             note="UV tanning packages, Levels I to IV. Expires 30 days from first use. If you think you can tan more than 5 times in a month - this is your best value!"
           >
             <PriceList rows={monthlyPrices} />
-            <p className="mt-2 text-sm text-muted">Ask our team about session limits.</p>
+            <p className="mt-2 text-sm text-muted">Up to a maximum of 8 times per month.</p>
           </Column>
           <Column
             num="III."

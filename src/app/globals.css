@@ -10,8 +10,8 @@
   --color-sage-l: #a9b7a3;
   --color-sage-wash: #e4e9e0;
   --color-ink: #2a2927;
-  --color-muted: #66625b;
-  --color-line: #d9d2c6;
+  --color-muted: #48443e;
+  --color-line: rgb(42 41 39 / 0.18);
 }
 
 @theme inline {
@@ -23,10 +23,27 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
+    @apply bg-cream;
   }
   body {
-    @apply bg-cream font-sans text-[15.5px] leading-[1.75] font-light text-ink antialiased sm:text-base;
+    @apply font-sans text-[15.5px] leading-[1.75] font-light text-ink antialiased sm:text-base;
     overflow-x: clip;
+  }
+  /* Beach photo behind the whole page: it stays still while the page scrolls over it, and
+     sections with their own colour cover it. A fixed layer, because phones (iOS) ignore
+     background-attachment: fixed. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100lvh;
+    /* A cream tint over the photo keeps small text readable where it crosses leaves and flowers. */
+    background:
+      linear-gradient(rgb(246 243 238 / 0.45), rgb(246 243 238 / 0.45)),
+      url("../assets/beach-background.jpg") center / cover no-repeat;
+    pointer-events: none;
   }
   h1,
   h2,

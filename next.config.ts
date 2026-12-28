@@ -4,9 +4,11 @@ const nextConfig: NextConfig = {
   // Plain HTML/CSS/JS in out/, so any web host (GoDaddy cPanel, Vercel, ...) can serve it.
   output: "export",
   images: {
-    // Photos are served and resized by the original CDN; see src/lib/wsimg-loader.ts.
+    // Photos are pre-sized files in public/images; see src/lib/image-loader.ts.
     loader: "custom",
-    loaderFile: "./src/lib/wsimg-loader.ts",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [480, 960, 1600],
+    imageSizes: [240],
   },
   turbopack: {
     rules: {

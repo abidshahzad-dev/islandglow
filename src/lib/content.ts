@@ -1,19 +1,16 @@
 // All copy and image references for the site, taken from islandglowtan.com.
-// Images live on the original GoDaddy CDN; see src/lib/wsimg-loader.ts.
-
-const IP = "https://img1.wsimg.com/isteam/ip/c501df40-84f4-4a4c-adba-ac7ce429c34a";
-const STOCK = "https://img1.wsimg.com/isteam/stock";
+// Photos are in public/images, each saved in several widths; see src/lib/image-loader.ts.
 
 export const img = {
-  logo: `${IP}/IslandGLOW%20logo%20BK%20BKGD.png`,
-  bedLights: `${STOCK}/WkYj81e`,
-  versaSpa: `${IP}/VersaSpa_0139-scaled.jpeg`,
-  versaBooth: `${IP}/blob-0052.png`,
-  productsWoman: `${IP}/blob-0001.png`,
-  pool: `${STOCK}/2000`,
-  bedWoman: `${IP}/blob-0035.png`,
-  beachHat: `${IP}/blob-0056.png`,
-  sprayGuide: `${IP}/howtospraytan.png`,
+  logo: "/images/logo",
+  bedLights: "/images/bed-lights",
+  versaSpa: "/images/versaspa",
+  versaBooth: "/images/versaspa-booth",
+  productsWoman: "/images/products-woman",
+  pool: "/images/pool",
+  bedWoman: "/images/bed-woman",
+  beachHat: "/images/beach-hat",
+  sprayGuide: "/images/spray-guide",
 };
 
 export const business = {
@@ -72,11 +69,11 @@ export const services = [
 ];
 
 export const beds = [
-  { level: "Level I", name: "Lay Down Bed", tag: "The 'Classic' Bed", time: "20 min max", bulbs: "32x100 watt bulbs", image: `${IP}/Screenshot_20210211-120246_Chrome.jpg` },
-  { level: "Level II", name: "Lay Down Bed+", tag: "Lay down bed w/ face tan", time: "15 min max", bulbs: "32x120 watt bulbs", image: `${IP}/Screenshot_20210211-120311_Chrome.jpg` },
-  { level: "Level III", name: "Stand Up Booth", tag: "High intensity unit", time: "12 min max", bulbs: "48x160 watt bulbs", image: `${IP}/Screenshot_20210211-120345_Chrome.jpg` },
-  { level: "Level IV", name: "Stand Up Booth+", tag: "Most powerful unit in Leduc!", time: "7 min max", bulbs: "60x250 watt bulbs", image: `${IP}/Screenshot_20210211-120422_Chrome.jpg` },
-  { level: "Blush", name: "The Blush Bed", tag: "The only Blush Bed in Leduc!", time: "20 min max", bulbs: "UV and Red Light in harmony", image: `${IP}/cr%3Dw_570%2Ch_285.jpeg` },
+  { level: "Level I", name: "Lay Down Bed", tag: "The 'Classic' Bed", time: "20 min max", bulbs: "32x100 watt bulbs", image: "/images/bed-level-1" },
+  { level: "Level II", name: "Lay Down Bed+", tag: "Lay down bed w/ face tan", time: "15 min max", bulbs: "32x120 watt bulbs", image: "/images/bed-level-2" },
+  { level: "Level III", name: "Stand Up Booth", tag: "High intensity unit", time: "12 min max", bulbs: "48x160 watt bulbs", image: "/images/bed-level-3" },
+  { level: "Level IV", name: "Stand Up Booth+", tag: "Most powerful unit in Leduc!", time: "7 min max", bulbs: "60x250 watt bulbs", image: "/images/bed-level-4" },
+  { level: "Blush", name: "The Blush Bed", tag: "The only Blush Bed in Leduc!", time: "20 min max", bulbs: "UV and Red Light in harmony", image: "/images/bed-blush" },
 ];
 
 export type PriceRow = { name: string; detail?: string; price?: string };
@@ -138,21 +135,21 @@ export const tips = [
   {
     num: "i.",
     title: "Shower before!",
-    image: `${STOCK}/108111`,
+    image: "/images/tip-1",
     alt: "Alarm clock",
     text: "Shower, shave, exfoliate at least 12 hours prior to your spray. Moisturize regularily leading up to your appointment! Don't wear any perfume, deoderant or lotion the day of your spray!",
   },
   {
     num: "ii.",
     title: "Essential Accessories",
-    image: `${IP}/XCLEAN-1.jpg`,
+    image: "/images/tip-2",
     alt: "Sole protectors",
     text: "Use the hairnet, sole protectors and barrier cream as directed. This keeps your hair neatly contained, a safer surface to stand on, and eliminates unwanted colour on our hands and feet.",
   },
   {
     num: "iii.",
     title: "Dark Loose Clothing",
-    image: `${STOCK}/yr3Ww45`,
+    image: "/images/tip-3",
     alt: "Dark loose clothing",
     text: "Oversized, dark clothing is best post spray! Avoiding putting undergarments back on if you can, and any unnecessary contact with your skin will result in most flawless results.",
   },
@@ -181,8 +178,8 @@ export const faqs = [
 ];
 
 export const brands = [
-  { image: `${IP}/2017_CurrentSydneyLogo_stacked.png`, alt: "Australian Gold" },
-  { image: `${IP}/CT_logo_grad_stacked.jpg`, alt: "California Tan" },
-  { image: `${IP}/desskin.jpeg`, alt: "Designer Skin" },
-  { image: `${IP}/Screenshot_20210221-183629_Drive.jpg`, alt: "Mine, Koffee Beauty, Hempz" },
+  { image: "/images/brand-australian-gold", alt: "Australian Gold" },
+  { image: "/images/brand-california-tan", alt: "California Tan" },
+  { image: "/images/brand-designer-skin", alt: "Designer Skin" },
+  { image: "/images/brand-mine-koffee-hempz", alt: "Mine, Koffee Beauty, Hempz" },
 ];

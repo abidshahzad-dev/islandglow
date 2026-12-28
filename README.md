@@ -24,9 +24,8 @@ npm run lint
 - `src/app/` — layout (fonts, metadata), page and global styles (`globals.css` holds the colour palette as Tailwind theme tokens)
 - `src/components/` — one component per page section; `ui.tsx` has shared pieces (Container, Section, Label, TextLink)
 - `src/lib/content.ts` — all text, prices and image URLs in one place
-- `src/lib/wsimg-loader.ts` — `next/image` loader: photos are served and resized by the original GoDaddy image CDN (`img1.wsimg.com`), so no Vercel image-optimization quota is used
+- `src/lib/image-loader.ts` — `next/image` loader: picks the right size from `public/images/<name>-<240|480|960|1600>.webp`
 
 ## Notes
 
 - The booking form opens the visitor's email app addressed to the studio; the newsletter form only shows a thank-you message (no backend).
-- Images are hotlinked from the current site's CDN. If that site is shut down, copy the images into `public/` and update `src/lib/content.ts`.

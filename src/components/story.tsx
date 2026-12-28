@@ -20,7 +20,14 @@ export function Story() {
       <Container className="grid items-start gap-10 lg:grid-cols-[5fr_6fr] lg:gap-[110px]">
         {/* On desktop the photo stays in view while the longer story scrolls past. */}
         <div className="tone relative aspect-[4/5] w-full max-w-[480px] min-w-0 overflow-hidden bg-stone lg:sticky lg:top-28 lg:max-w-none">
-          <Image src={img.beachHat} alt="Woman relaxing on a tropical beach" fill sizes="(min-width: 1024px) 42vw, 480px" className="object-cover" />
+          {/* A wide photo in a tall frame: it is drawn nearly 3x wider than the frame (hence sizes) and lined up on the woman at its right. */}
+          <Image
+            src={img.beachHat}
+            alt="Woman relaxing on a tropical beach"
+            fill
+            sizes="(min-width: 1024px) 115vw, 1330px"
+            className="object-cover object-right"
+          />
         </div>
         <div className="min-w-0">
           <Label>About us</Label>

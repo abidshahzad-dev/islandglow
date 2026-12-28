@@ -95,26 +95,27 @@ export type PackTier = {
 
 /** 1. UV tanning */
 export const uvTiers: PackTier[] = [
-  { name: "Level I", detail: "Lay down · 20 min max", prices: ["$18.99", "$75.99", "$132.99", "$269.99"] },
-  { name: "Level II", detail: "Lay down with face tan · 15 min max", prices: ["$21.99", "$87.99", "$153.99", "$307.99"] },
-  { name: "Level III", detail: "Stand up · 12 min max", prices: ["$24.99", "$99.99", "$174.99", "$349.99"] },
-  { name: "Level IV", detail: "Sun Capsule · high speed stand up · 7 min max", prices: ["$27.99", "$109.99", "$194.99", "$389.99"] },
+  { name: "Level I", detail: "Lay down · 20 min max", prices: ["$18.99", "$75.99", "$132.99", "$249.99"] },
+  { name: "Level II", detail: "Lay down with face tan · 15 min max", prices: ["$21.99", "$87.99", "$153.99", "$289.99"] },
+  { name: "Level III", detail: "Stand up · 12 min max", prices: ["$24.99", "$99.99", "$174.99", "$329.99"] },
+  { name: "Level IV", detail: "Sun Capsule · high speed stand up · 7 min max", prices: ["$27.99", "$109.99", "$194.99", "$369.99"] },
 ];
 
-/** 2. Monthly tanning packages */
+/** 2. 30 Days of Glow: UV tanning packages */
 export const monthlyPrices: PriceRow[] = [
-  { name: "Level I 30-day", detail: "Lay down · 20 min max", price: "$79.99" },
-  { name: "Level II 30-day", detail: "Lay down with face tan · 15 min max", price: "$89.99" },
-  { name: "Level III 30-day", detail: "Stand up · 12 min max", price: "$98.99" },
-  { name: "Level IV 30-day", detail: "Sun Capsule · 7 min max", price: "$114.99" },
+  { name: "Level I 30-day", detail: "Lay down · 20 min max", price: "$89.99" },
+  { name: "Level II 30-day", detail: "Lay down with face tan · 15 min max", price: "$99.99" },
+  { name: "Level III 30-day", detail: "Stand up · 12 min max", price: "$114.99" },
+  { name: "Level IV 30-day", detail: "Sun Capsule · 7 min max", price: "$129.99" },
 ];
 
 /** 3. Blush Bed Red Light Therapy, lay down, 20 min max */
 export const blushPrices: PriceRow[] = [
-  { name: "Single session", price: "$24.99" },
+  { name: "First session introductory offer", detail: "New to red light?", price: "$12.99" },
+  { name: "Regular single session", price: "$24.99" },
   { name: "5-pack", price: "$99.99" },
   { name: "10-pack", price: "$174.99" },
-  { name: "20-pack", price: "$349.99" },
+  { name: "20-pack", price: "$329.99" },
 ];
 
 /** 4. Spray tanning / VersaSpa */
@@ -127,7 +128,7 @@ export const sprayPrices: PriceRow[] = [
   { name: "Pre/post treatment", price: "$15.99" },
 ];
 
-/** Lowest single-session price, for the drop-in line. */
+/** Lowest regular single-session price, for the drop-in line. */
 export const dropInFrom = "$18.99";
 
 export const sprayBookingHref =

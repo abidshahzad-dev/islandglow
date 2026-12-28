@@ -90,10 +90,11 @@ export function Prices() {
         <div className="mt-14 grid divide-y divide-line border-t border-ink lg:mt-20 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           <Column
             num="II."
-            title="Monthly Tanning Packages"
-            note="Unlimited tanning sessions in your bed of choice, expires 30 days from first use. If you think you can tan more than 5 times in a month - this is your best value!"
+            title="30 Days of Glow"
+            note="UV tanning packages, Levels I to IV. Expires 30 days from first use. If you think you can tan more than 5 times in a month - this is your best value!"
           >
             <PriceList rows={monthlyPrices} />
+            <p className="mt-2 text-sm text-muted">Ask our team about session limits.</p>
           </Column>
           <Column
             num="III."
@@ -110,33 +111,10 @@ export function Prices() {
           </Column>
         </div>
 
-        <div className="mt-16 grid gap-10 bg-sage-wash px-6 py-10 sm:px-10 sm:py-[50px] lg:mt-[110px] lg:grid-cols-[4fr_8fr] lg:gap-20 lg:p-[70px]">
-          <div>
-            <Label>Membership</Label>
-            <div className="font-serif text-[clamp(72px,9vw,120px)] leading-none font-light text-sage">
-              $75
-              <small className="mt-3.5 block font-sans text-[11px] leading-[1.4] font-medium tracking-[0.24em] text-ink uppercase">
-                /Month
-              </small>
-            </div>
-          </div>
-          <div className="min-w-0">
-            <h3 className="mb-[18px] text-[30px] font-normal sm:text-4xl">Easy, Unlimited, Best Value</h3>
-            <p className="max-w-[620px] text-[15.5px]">
-              Our Membership is designed to give our clients the best tan at the best possible price! Our no-fee enrollment secures
-              you great perks like unlimited UV AND SPRAY TAN! You also get 25% off all products and your monthly fee is auto-paid on
-              the 1st of each month, so you never have to worry about when your package expires!
-            </p>
-            <p className="mt-3.5 max-w-[620px] text-[15.5px]">
-              Our simple hassle-free cancellation after 90 days, means you can opt out of your membership without penalty. Choose UV
-              or Sunless or BOTH, any time!
-            </p>
-          </div>
-        </div>
-
         <p className="mt-14 text-center font-serif text-2xl leading-[1.4] font-normal text-sage italic">
           *Drop-ins WELCOME! Single use rates starting at {dropInFrom}!
         </p>
+        <p className="mt-4 text-center text-sm text-muted">UV tanning is for ages 18+ only. ID may be required.</p>
       </Container>
     </Section>
   );

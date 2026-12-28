@@ -21,8 +21,13 @@ export const business = {
   address: "5108 50th Ave, Leduc, Alberta T9E6V4",
   phone: "780-986-3020",
   phoneHref: "tel:+17809863020",
-  email: "admin@islandglowtan.com",
-  hours: "08:00 a.m. – 08:00 p.m.",
+  email: "Islandglowtanningsalon@gmail.com",
+  hours: [
+    { days: "Monday – Thursday", short: "Mon – Thu", time: "9:00 AM – 8:00 PM" },
+    { days: "Friday", short: "Fri", time: "9:00 AM – 7:00 PM" },
+    { days: "Saturday", short: "Sat", time: "10:00 AM – 5:00 PM" },
+    { days: "Sunday", short: "Sun", time: "11:00 AM – 4:00 PM" },
+  ],
   closed: "Closed Holidays",
   facebook: "https://www.facebook.com/174297564333499",
   instagram: "https://www.instagram.com/islandglowtan.leduc",
@@ -126,7 +131,7 @@ export const sprayPrices: PriceRow[] = [
 export const dropInFrom = "$18.99";
 
 export const sprayBookingHref =
-  "mailto:admin@islandglowtan.com?subject=I%20NEED%20A%20SPRAY%20TAN&body=Please%20include%20your%20full%20name%20and%20desired%20date%20%26%20time%20of%20your%20Sunless%20Session.%0A%0AWe%20will%20get%20back%20to%20you!%20Chat%20soon.";
+  `mailto:${business.email}?subject=I%20NEED%20A%20SPRAY%20TAN&body=Please%20include%20your%20full%20name%20and%20desired%20date%20%26%20time%20of%20your%20Sunless%20Session.%0A%0AWe%20will%20get%20back%20to%20you!%20Chat%20soon.`;
 
 export const tips = [
   {

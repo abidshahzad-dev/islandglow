@@ -1,5 +1,6 @@
 import { business } from "@/lib/content";
 import { BookForm } from "./book-form";
+import { EmailText, Hours } from "./hours";
 import { Container, H2, Label, Section } from "./ui";
 
 const link = "border-b border-line no-underline transition-colors hover:border-sage hover:text-sage";
@@ -23,17 +24,16 @@ export function Contact() {
               </a>
               <br />
               <a href={`mailto:${business.email}`} className={link}>
-                {business.email}
+                <EmailText />
               </a>
             </p>
           </div>
           <div className="min-w-0 py-10 lg:px-10 lg:pt-11 lg:pb-0">
             <h3>Hours</h3>
-            <p>
-              {business.hours}
-              <br />
-              {business.closed}
-            </p>
+            <div className="text-[15px] text-muted">
+              <Hours />
+            </div>
+            <p className="mt-2">{business.closed}</p>
             <h3 className="mt-9">Cancellation Policy</h3>
             <p>We ask that you give us 24 hours notice if you need to cancel your appointment.</p>
           </div>

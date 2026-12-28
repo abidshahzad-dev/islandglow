@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { business, faqs, img, sprayBookingHref, sprayPrices, tips } from "@/lib/content";
+import { EmailText } from "./hours";
 import { PriceList } from "./price-list";
 import { Container, H2, Label, Section, buttonClass } from "./ui";
 
@@ -77,7 +78,7 @@ export function Sunless() {
             <p className="mt-7 text-sm text-muted [overflow-wrap:anywhere]">
               Please email{" "}
               <a href={`mailto:${business.email}`} className="underline decoration-line underline-offset-4 hover:text-sage">
-                {business.email}
+                <EmailText />
               </a>{" "}
               if you cannot find an answer to your question.
             </p>

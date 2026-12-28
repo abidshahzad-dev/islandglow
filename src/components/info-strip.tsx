@@ -1,4 +1,5 @@
 import { business } from "@/lib/content";
+import { EmailText, Hours } from "./hours";
 import { Container, Label } from "./ui";
 
 // Divider lines for a 1 → 2 → 4 column grid of four cells.
@@ -12,18 +13,18 @@ export const quadBorders = [
 export function InfoStrip() {
   const items = [
     { label: "Visit", value: business.address },
-    { label: "Hours", value: `${business.hours} · ${business.closed}` },
+    { label: "Hours", value: <Hours /> },
     { label: "Call", value: business.phone, href: business.phoneHref },
-    { label: "Email", value: business.email, href: `mailto:${business.email}` },
+    { label: "Email", value: <EmailText />, href: `mailto:${business.email}` },
   ];
 
   return (
     <section aria-label="Studio details" className="pt-[60px] sm:pt-20 lg:pt-[100px]">
-      <Container className="grid border-y border-line sm:grid-cols-2 lg:grid-cols-4">
+      <Container className="grid border-y border-line sm:grid-cols-2 lg:grid-cols-[1fr_1.35fr_0.8fr_1.1fr]">
         {items.map((item, i) => (
           <div key={item.label} className={`min-w-0 border-line py-[22px] pr-7 sm:py-[30px] ${quadBorders[i]}`}>
             <Label className="mb-2.5">{item.label}</Label>
-            <span className="block text-[14.5px] [overflow-wrap:anywhere]">
+            <div className="text-[14.5px] [overflow-wrap:anywhere]">
               {item.href ? (
                 <a href={item.href} className="no-underline transition-colors hover:text-sage">
                   {item.value}
@@ -31,7 +32,7 @@ export function InfoStrip() {
               ) : (
                 item.value
               )}
-            </span>
+            </div>
           </div>
         ))}
       </Container>
